@@ -1,0 +1,504 @@
+# Step 1: Create the Tables
+
+## 1)Employees Table
+
+
+
+
+
+MySQL  localhost:33060+ ssl  mydatabase  SQL > create table employees (empId int primary key,empName varchar(20),deptId varchar(10),salary int);
+
+Query OK, 0 rows affected (0.0578 sec)
+
+
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > desc employees;
+
++---------+-------------+------+-----+---------+-------+
+
+| Field   | Type        | Null | Key | Default | Extra |
+
++---------+-------------+------+-----+---------+-------+
+
+| empId   | int         | NO   | PRI | NULL    |       |
+
+| empName | varchar(20) | YES  |     | NULL    |       |
+
+| deptId  | varchar(10) | YES  |     | NULL    |       |
+
+| salary  | int         | YES  |     | NULL    |       |
+
++---------+-------------+------+-----+---------+-------+
+
+4 rows in set (0.0044 sec)
+
+
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > insert into employees(empid,empName,deptId,salary)values(1,'Arun','101',45000),(2,'Bhavya','102',52000),(3,'Chitra','101',47000),(4,'Dinesh','103',39000),(5,'Esha',null,41000),(6,'Farhan','104',55000);
+
+Query OK, 6 rows affected (0.0418 sec)
+
+
+
+
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > select \* from employees;
+
++-------+---------+--------+--------+
+
+| empId | empName | deptId | salary |
+
++-------+---------+--------+--------+
+
+|     1 | Arun    | 101    |  45000 |
+
+|     2 | Bhavya  | 102    |  52000 |
+
+|     3 | Chitra  | 101    |  47000 |
+
+|     4 | Dinesh  | 103    |  39000 |
+
+|     5 | Esha    | NULL   |  41000 |
+
+|     6 | Farhan  | 104    |  55000 |
+
++-------+---------+--------+--------+
+
+6 rows in set (0.0015 sec)
+
+2)Department table
+
+---
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > create table departments(deptId varchar(10),deptName varchar(20));
+
+Query OK, 0 rows affected (0.0722 sec)
+
+
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > insert into departments(deptId,DeptName) values ('101','Sales'),('102','HR'),('103','IT'),('104','Marketing');
+
+Query OK, 4 rows affected (0.0247 sec)
+
+
+
+Records: 4  Duplicates: 0  Warnings: 0
+
+
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > select \* from departments;
+
++--------+-----------+
+
+| deptId | deptName  |
+
++--------+-----------+
+
+| 101    | Sales     |
+
+| 102    | HR        |
+
+| 103    | IT        |
+
+| 104    | Marketing |
+
++--------+-----------+
+
+4 rows in set (0.0012 sec)
+
+
+
+# Step 2: Write the Following Queries
+
+## Q1. INNER JOIN
+
+## Write a query to display EmpName, DeptName, and Salary for all employees who are assigned to a
+
+## department (only matching records from both tables).
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.empName,d.deptName,e.salary from employees as e inner join departments as d on e.deptId=d.deptId;
+
++---------+-----------+--------+
+
+| empName | deptName  | salary |
+
++---------+-----------+--------+
+
+| Arun    | Sales     |  45000 |
+
+| Bhavya  | HR        |  52000 |
+
+| Chitra  | Sales     |  47000 |
+
+| Dinesh  | IT        |  39000 |
+
+| Farhan  | Marketing |  55000 |
+
++---------+-----------+--------+
+
+5 rows in set (0.0184 sec)
+
+## Q2. LEFT JOIN
+
+## Write a query to display all employees along with their department names, including employees who
+
+## do not belong to any department.
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.empName,d.deptName from employees as e left join departments as d on e.deptId=d.deptId;
+
++---------+-----------+
+
+| empName | deptName  |
+
++---------+-----------+
+
+| Arun    | Sales     |
+
+| Bhavya  | HR        |
+
+| Chitra  | Sales     |
+
+| Dinesh  | IT        |
+
+| Esha    | NULL      |
+
+| Farhan  | Marketing |
+
++---------+-----------+
+
+## Q3. RIGHT JOIN
+
+## Write a query to display all departments along with their employees, including departments that have
+
+## no employees.
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.empName,d.deptName from employees as e right join departments as d on e.deptId=d.deptId;
+
++---------+-----------+
+
+| empName | deptName  |
+
++---------+-----------+
+
+| Chitra  | Sales     |
+
+| Arun    | Sales     |
+
+| Bhavya  | HR        |
+
+| Dinesh  | IT        |
+
+| Farhan  | Marketing |
+
++---------+-----------+
+
+5 rows in set (0.0014 sec)
+
+## 
+
+## Q4. FULL JOIN
+
+## Write a query to display all employees and all departments, matched where possible, including
+
+## unmatched rows from both sides. (If your database does not support FULL JOIN directly, write the
+
+## UNION of LEFT JOIN and RIGHT JOIN to achieve the same result.
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.empName,d.deptName from employees as e left join departments as d on e.deptId=d.deptId union  select e.empName,d.deptName from employees as e right join departments as d on e.deptId=d.deptId;
+
++---------+-----------+
+
+| empName | deptName  |
+
++---------+-----------+
+
+| Arun    | Sales     |
+
+| Bhavya  | HR        |
+
+| Chitra  | Sales     |
+
+| Dinesh  | IT        |
+
+| Esha    | NULL      |
+
+| Farhan  | Marketing |
+
+|||
+|-|-|
+
+
+
+
+
+## Q5. LEFT ANTI JOIN
+
+## Write a query to find all employees who are NOT assigned to any department (i.e., rows present in
+
+## Employees but with no match in Departments).
+
+&#x20;MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.\* from employees as e left join departments as d on e.deptId=d.deptId where d.deptId is null;
+
++-------+---------+--------+--------+
+
+| empId | empName | deptId | salary |
+
++-------+---------+--------+--------+
+
+|     5 | Esha    | NULL   |  41000 |
+
++-------+---------+--------+--------+
+
+
+
+
+## **Q6. RIGHT ANTI JOIN**
+
+## **Write a query to find all departments that currently have NO employees assigned to them.**
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > select d.\* from employees as e right join departments as d on e.deptId=d.deptId where e.empId is null;**
+
+**Empty set (0.0021 sec)**
+
+
+
+## **Q7. INNER JOIN — Alternative Method**
+
+## **Write a query that produces the same result as Q1 (an inner join), but WITHOUT using the JOIN**
+
+## **keyword — use a WHERE clause with the comma-style join (or an equivalent alternative) instead**
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.empName,d.deptName,e.salary from employees as e,departments as d where e.deptId=d.deptId;**
+
+**+---------+-----------+--------+**
+
+**| empName | deptName  | salary |**
+
+**+---------+-----------+--------+**
+
+**| Arun    | Sales     |  45000 |**
+
+**| Bhavya  | HR        |  52000 |**
+
+**| Chitra  | Sales     |  47000 |**
+
+**| Dinesh  | IT        |  39000 |**
+
+**| Farhan  | Marketing |  55000 |**
+
+**+---------+-----------+--------+**
+
+**5 rows in set (0.0027 sec)**
+
+
+
+## **Q8. LEFT JOIN written as a RIGHT JOIN (and vice versa)**
+
+## **Take your query from Q2 (LEFT JOIN of Employees with Departments) and rewrite it as an**
+
+## **equivalent RIGHT JOIN by swapping the table order. Then take your query from Q3 (RIGHT JOIN)**
+
+## **and rewrite it as an equivalent LEFT JOIN by swapping the table order.**
+
+
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.empName, d.deptName from departments as d right join employees as e on e.deptId=d.deptId;**
+
+**+---------+-----------+**
+
+**| empName | deptName  |**
+
+**+---------+-----------+**
+
+**| Arun    | Sales     |**
+
+**| Bhavya  | HR        |**
+
+**| Chitra  | Sales     |**
+
+**| Dinesh  | IT        |**
+
+**| Esha    | NULL      |**
+
+**| Farhan  | Marketing |**
+
+**+---------+-----------+**
+
+**6 rows in set (0.0022 sec)**
+
+
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.empName, d.deptName from departments as d left join employees as e on e.deptId=d.deptId;**
+
+**+---------+-----------+**
+
+**| empName | deptName  |**
+
+**+---------+-----------+**
+
+**| Chitra  | Sales     |**
+
+**| Arun    | Sales     |**
+
+**| Bhavya  | HR        |**
+
+**| Dinesh  | IT        |**
+
+**| Farhan  | Marketing |**
+
+**+---------+-----------+**
+
+**5 rows in set (0.0018 sec)**
+
+
+
+## **Q9. CROSS JOIN**
+
+## **Write a query to generate the Cartesian product of Employees and Departments, showing every**
+
+## **possible combination of EmpName and DeptName. State how many rows the result will contain,**
+
+## **based on the number of rows in each table.**
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.empName,d.DeptName from employees as e cross join departments as d;**
+
+**+---------+-----------+**
+
+**| empName | DeptName  |**
+
+**+---------+-----------+**
+
+**| Arun    | Marketing |**
+
+**| Arun    | IT        |**
+
+**| Arun    | HR        |**
+
+**| Arun    | Sales     |**
+
+**| Bhavya  | Marketing |**
+
+**| Bhavya  | IT        |**
+
+**| Bhavya  | HR        |**
+
+**| Bhavya  | Sales     |**
+
+**| Chitra  | Marketing |**
+
+**| Chitra  | IT        |**
+
+**| Chitra  | HR        |**
+
+**| Chitra  | Sales     |**
+
+**| Dinesh  | Marketing |**
+
+**| Dinesh  | IT        |**
+
+**| Dinesh  | HR        |**
+
+**| Dinesh  | Sales     |**
+
+**| Esha    | Marketing |**
+
+**| Esha    | IT        |**
+
+**| Esha    | HR        |**
+
+**| Esha    | Sales     |**
+
+**| Farhan  | Marketing |**
+
+**| Farhan  | IT        |**
+
+**| Farhan  | HR        |**
+
+**| Farhan  | Sales     |**
+
+**+---------+-----------+**
+
+**24 rows in set (0.0020 sec)**
+
+
+
+## **Q10. SELF JOIN**
+
+## **Add a new column ManagerID to the Employees table (an EmpID referring to another employee in**
+
+## **the same table). Then write a self-join query to display each employee's name alongside their**
+
+## **manager's name**
+
+
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > alter table employees add managerId int;**
+
+**Query OK, 0 rows affected (0.0885 sec)**
+
+
+
+**Records: 0  Duplicates: 0  Warnings: 0**
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > update Employees set ManagerID = null where EmpID=1;**
+
+**Query OK, 1 row affected (0.0204 sec)**
+
+
+
+**Rows matched: 1  Changed: 0  Warnings: 0**
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > update Employees set ManagerID = 1 where EmpID=2;**
+
+**Query OK, 1 row affected (0.0226 sec)**
+
+
+
+**Rows matched: 1  Changed: 1  Warnings: 0**
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > update Employees set ManagerID = 1 where EmpID=;**
+
+**ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1**
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > update Employees set ManagerID = 1 where EmpID=3;**
+
+**Query OK, 1 row affected (0.0244 sec)**
+
+
+
+**Rows matched: 1  Changed: 1  Warnings: 0**
+
+&#x20;**MySQL  localhost:33060+ ssl  mydatabase  SQL > select e.empName as employee,m.empName as Manager from employees as e left join employees as m on e.managerId=m.empId;**
+
+**+----------+---------+**
+
+**| employee | Manager |**
+
+**+----------+---------+**
+
+**| Arun     | NULL    |**
+
+**| Bhavya   | Arun    |**
+
+**| Chitra   | Arun    |**
+
+**| Dinesh   | NULL    |**
+
+**| Esha     | NULL    |**
+
+**| Farhan   | NULL    |**
+
+**+----------+---------+**
+
+**6 rows in set (0.0029 sec)**
+
+
+
+## 
+
+
+
+
+
+## 
+
